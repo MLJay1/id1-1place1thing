@@ -1,0 +1,61 @@
+﻿/* css/tokens.css · layer 1: primitives
+   Shared by every team. Changes and additions go into the decision record. */
+
+:root {
+    /* colour: one hue decides everything. The neutrals are the primary
+       colour with almost all saturation taken out, so they belong to it. */
+    --hue: 215;
+    --neutral-saturation: 10%;
+
+    --neutral-0: hsl(var(--hue) var(--neutral-saturation) 100%);
+    --neutral-50: hsl(var(--hue) var(--neutral-saturation) 97%);
+    --neutral-100: hsl(var(--hue) var(--neutral-saturation) 92%);
+    --neutral-300: hsl(var(--hue) var(--neutral-saturation) 78%);
+    --neutral-500: hsl(var(--hue) var(--neutral-saturation) 40%);
+    --neutral-700: hsl(var(--hue) var(--neutral-saturation) 30%);
+    --neutral-900: hsl(var(--hue) var(--neutral-saturation) 11%);
+
+    --primary-100: hsl(var(--hue) 70% 94%);
+    --primary-500: hsl(var(--hue) 60% 50%);
+    --primary-700: hsl(var(--hue) 65% 28%);
+
+    /* status colours keep their own hues */
+    --red-600: hsl(4 75% 42%);
+    --green-600: hsl(145 60% 28%);
+
+    /* type: fluid scale, 16 → 19 px base, ratio 1.2 → 1.25, from 320 to 1240 px wide */
+    --font-sans: system-ui, sans-serif;
+    --font-serif: ui-serif, Georgia, serif;
+    --font-mono: ui-monospace, Menlo, monospace;
+
+    --step--1: clamp(0.83rem, 0.79rem + 0.2vw, 0.95rem);
+    --step-0: clamp(1rem, 0.93rem + 0.33vw, 1.19rem);
+    --step-1: clamp(1.2rem, 1.1rem + 0.49vw, 1.48rem);
+    --step-2: clamp(1.44rem, 1.3rem + 0.72vw, 1.86rem);
+    --step-3: clamp(1.73rem, 1.52rem + 1.03vw, 2.32rem);
+    --step-4: clamp(2.07rem, 1.79rem + 1.44vw, 2.9rem);
+
+    --leading-tight: 1.2;
+    --leading-body: 1.5;
+    --measure: 65ch;
+
+    /* space: fluid, on the same base as the type */
+    --space-3xs: clamp(0.25rem, 0.23rem + 0.08vw, 0.3rem);
+    --space-2xs: clamp(0.5rem, 0.47rem + 0.16vw, 0.59rem);
+    --space-xs: clamp(0.75rem, 0.7rem + 0.24vw, 0.89rem);
+    --space-s: clamp(1rem, 0.93rem + 0.33vw, 1.19rem);
+    --space-m: clamp(1.5rem, 1.4rem + 0.49vw, 1.78rem);
+    --space-l: clamp(2rem, 1.87rem + 0.65vw, 2.38rem);
+    --space-xl: clamp(3rem, 2.8rem + 0.98vw, 3.56rem);
+    --space-2xl: clamp(4rem, 3.74rem + 1.3vw, 4.75rem);
+
+    /* shape and time */
+    --radius-s: 0.25rem;
+    --radius-m: 0.5rem;
+    --radius-round: 999px;
+    --border-thin: 1px;
+    --border-thick: 2px;
+    --duration-fast: 120ms;
+    --duration-slow: 300ms;
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
