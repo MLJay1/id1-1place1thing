@@ -1,5 +1,27 @@
-﻿.header {
+﻿* {
+    box-sizing: border-box;
+    margin: 0;
+}
 
+.header {
+    margin-bottom: 2em;
+}
+
+ul.menu-items {
+    display: block;
+    list-style: none;
+
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    padding-inline-start: 40px;
+    margin-bottom: 4em;
+}
+
+li.menu-item {
+    display: block;
+    float: left;
+    position: relative;
+    margin: 2px 8px;
 }
 
 .footer {
