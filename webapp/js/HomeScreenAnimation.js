@@ -1,9 +1,28 @@
-﻿// Deine Assets: Emojis oder Bildpfade, z. B. 'img/stern.png'
+﻿// Assets: Bildpfade, z. B. 'img/frucht.png'
 const ASSETS = ['assets/fruechte/apfel.svg',
     'assets/fruechte/aubergine.svg',
     'assets/fruechte/birne.svg',
     'assets/fruechte/tomate.svg',
     'assets/fruechte/zwiebel.svg'];
+
+// Früchte als Buttons
+const BUTTONS = [
+    {
+        label: 'apfel', action: () => location.href = '/public/subpage1.html'
+    },
+    {
+        label: 'aubergine',  action: () => location.href = '/public/hinterKulisse.html'
+    },
+    {
+      label: 'birne', action: () => location.href = '/public/nachhalitgkeit.html'
+    },
+    {
+        label: 'tomate', action: () => location.href = '/public/foodguide.html'
+    },
+    {
+        label: 'zwiebel', action: () => location.href = '/public/rezepte.html'
+    }
+]
 
 const { Engine, Bodies, Body, Composite, Sleeping } = Matter;
 
@@ -31,8 +50,12 @@ const sizeFactor = () => (width < 6 ? 0.5 : 1);   // kleiner auf dem Handy
 
 function spawn() {
     const size = 200 * sizeFactor();
-    const el = document.createElement('div');
+    const el = document.createElement('button');
+    const { label, action } = BUTTONS[items.length];
+    el.type = "button";
     el.className = 'asset';
+    el.setAttribute('aria-label', label);
+    el.addEventListener('click', action);
     el.style.width = el.style.height = size + 'px';
 
     const asset = ASSETS[items.length % ASSETS.length];   // der Reihe nach
