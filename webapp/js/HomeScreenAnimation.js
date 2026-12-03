@@ -46,7 +46,7 @@ Composite.add(engine.world, [floor, left, right]);
 
 // Anzahl an Elementen
 const MAX_ITEMS = 5;
-const sizeFactor = () => (width < 6 ? 0.5 : 1);   // kleiner auf dem Handy
+const sizeFactor = () => (width < 600 ? 1 : 2);   // kleiner auf dem Handy
 
 function spawn() {
     const size = 200 * sizeFactor();
@@ -59,15 +59,10 @@ function spawn() {
     el.style.width = el.style.height = size + 'px';
 
     const asset = ASSETS[items.length % ASSETS.length];   // der Reihe nach
-    if (/\.(png|jpe?g|svg|gif|webp)$/i.test(asset)) {
-        const img = document.createElement('img');
-        img.src = asset;
-        img.alt = '';
-        el.appendChild(img);
-    } else {
-        el.textContent = asset;
-        el.style.fontSize = size * 0.9 + 'px';
-    }
+    const img = document.createElement('img');
+    img.src = asset;
+    img.alt = '';
+    el.appendChild(img);
     layer.appendChild(el);
 
     // Jedes Asset hat als Kollisionsform einen Kreis
@@ -125,7 +120,4 @@ window.addEventListener('resize', () => {
     }
 });
 
-// Keine Animation, wenn der Nutzer reduzierte Bewegung eingestellt hat
-if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    requestAnimationFrame(animate);
-}
+requestAnimationFrame(animate);
