@@ -8,5 +8,9 @@
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
+    <orderEntry type="library" name="matter-js" level="application" />
+    <orderEntry type="library" name="native" level="application" />
+    <orderEntry type="library" name="utilities" level="application" />
+    <orderEntry type="library" name="default" level="application" />
   </component>
 </module>
