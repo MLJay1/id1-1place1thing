@@ -63,6 +63,10 @@ li.menu-item {
 
 .content { position: relative; z-index: 1; text-align: center; padding: 16px; }
 
+.card-overview {
+    width: 300px;
+}
+
 .footer {
 
 }

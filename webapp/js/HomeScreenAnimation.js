@@ -8,7 +8,7 @@ const ASSETS = ['assets/fruechte/apfel.svg',
 // Früchte als Buttons
 const BUTTONS = [
     {
-        label: 'apfel', action: () => location.href = '/public/subpage1.html'
+        label: 'apfel', action: () => location.href = '/webapp/public/subpage1.html'
     },
     {
         label: 'aubergine',  action: () => location.href = '/public/hinterKulisse.html'
@@ -20,7 +20,7 @@ const BUTTONS = [
         label: 'tomate', action: () => location.href = '/public/foodguide.html'
     },
     {
-        label: 'zwiebel', action: () => location.href = '/public/rezepte.html'
+        label: 'zwiebel', action: () => location.href = '../rezepte.html'
     }
 ]
 

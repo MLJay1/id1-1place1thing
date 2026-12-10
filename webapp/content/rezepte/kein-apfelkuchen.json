@@ -1,0 +1,15 @@
+{
+  "title": "Apfelkuchen",
+  "description": "Lecka lecka",
+  "duration": "2 sekunden",
+  "difficulty": "5/10",
+  "ingredients": [
+    "Äpfel, zwei vielleicht"
+  ],
+  "steps": [
+    {
+      "text": "Äpfel in Scheiben schneiden.",
+      "image": "assets/apfel-scheiben.png"
+    }
+  ]
+}
