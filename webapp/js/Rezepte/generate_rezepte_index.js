@@ -3,7 +3,7 @@
 let alleRezepte = [];
 
 async function init() {
-    const response = await fetch("content/rezepte/apfelkuchen.json");
+    const response = await fetch("/webapp/content/rezepte.json");
     const content = await response.json();
 
     document.querySelector("#header").textContent = content["title"];
@@ -11,7 +11,7 @@ async function init() {
     // Alle Rezepte parallel laden; die ID ist der Dateiname ohne ".json"
     alleRezepte = await Promise.all(
         content["recipes"].map(async (id) => {
-            const r = await fetch(`content/rezepte/${id}.json`);
+            const r = await fetch(`/webapp/content/rezepte/${id}.json`);
             const recipe = await r.json();
             return { id, ...recipe };
         })
@@ -59,7 +59,7 @@ function zeigeRezepte(rezepte) {
         button.slot = "footer";
         button.setAttribute("variant", "brand");
         button.setAttribute("pill", "");
-        button.setAttribute("href", `rezept.html?id=${recipe.id}`);
+        button.setAttribute("href", `rezept_overview.html?id=${recipe.id}`);
         button.textContent = "Zum Rezept";
         card.append(button);
 

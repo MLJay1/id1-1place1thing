@@ -8,7 +8,7 @@ async function init() {
         return;
     }
 
-    const response = await fetch(`content/rezepte/${id}.json`);
+    const response = await fetch(`/webapp/content/rezepte/${id}.json`);
     const recipe = await response.json();
 
     const steps = recipe["steps"];
@@ -46,15 +46,15 @@ async function init() {
     const weiter = document.querySelector("#weiter");
 
     if (schritt > 1) {
-        zurueck.href = `schritt.html?id=${id}&schritt=${schritt - 1}`;
+        zurueck.href = `rezept_steps.html?id=${id}&schritt=${schritt - 1}`;
     } else {
-        zurueck.href = `rezept.html?id=${id}`; // zurück zur Übersicht
+        zurueck.href = `rezept_overview.html?id=${id}`; // zurück zur Übersicht
     }
 
     if (schritt < anzahl) {
-        weiter.href = `schritt.html?id=${id}&schritt=${schritt + 1}`;
+        weiter.href = `rezept_steps.html?id=${id}&schritt=${schritt + 1}`;
     } else {
-        weiter.href = "index.html"; // letzter Schritt: zurück zur Startseite
+        weiter.href = "Index_Rezept.html"; // letzter Schritt: zurück zur Startseite
         weiter.textContent = "✓";
     }
 }

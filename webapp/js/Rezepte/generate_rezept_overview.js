@@ -7,7 +7,7 @@ async function init() {
         return;
     }
 
-    const response = await fetch(`content/rezepte/${id}.json`);
+    const response = await fetch(`/webapp/content/rezepte/${id}.json`);
     const recipe = await response.json();
 
     document.title = recipe["title"];
@@ -41,7 +41,7 @@ async function init() {
 
     document
         .querySelector("#start")
-        .setAttribute("href", `schritt.html?id=${id}&schritt=1`);
+        .setAttribute("href", `rezept_steps.html?id=${id}&schritt=1`);
 }
 
 init();
