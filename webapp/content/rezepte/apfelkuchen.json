@@ -1,14 +1,78 @@
 ﻿{
-  "title": "Apfelkuchen",
-  "description": "Lecka lecka",
-  "duration": "2 sekunden",
-  "difficulty": "5/10",
+  "title": "Herbstlich roter Apfelkuchen",
+  "title-picture": "/assets/Kissable/grabing_apple.JPG",
+  "description": "Wenn du nach einem einfachen Dessert suchst, das wirklich für einen Wow-Effekt sorgt, ist dieser rote Apfelkuchen in Rosenform genau das Richtige für dich.^^",
+  "duration": "30 min",
+  "difficulty": "Einfach",
   "ingredients": [
-    "Äpfel, zwei vielleicht"
+    "150 g Zucker"," 500 g Mehl", "150 g Butter ",
+    "2 Eier", "1 Päckchen Backpulver für Süßspeisen",
+    "20 ml Milch", "1 Prise Salz", "1 Päckchen Vanillin",
+    "3 rote Kissabel-Äpfel", "350 g Aprikosenmarmelade"
   ],
   "steps": [
     {
-      "text": "Äpfel in Scheiben schneiden.",
+      "text": "Zunächst musst du den Mürbeteig machen: \n In eine Schüssel gebe 500 g Mehl ",
+      "image": "assets/apfel-scheiben.png"
+    },
+    {
+      "text": "Hinzu kommt 150 g weiche Butter",
+      "image": "assets/apfel-scheiben.png"
+    },
+    {
+      "text": "Hinzu kommt 150 g Zucker",
+      "image": "assets/apfel-scheiben.png"
+    },
+    {
+      "text": "Hinzu kommen 2 Eier (ein nach dem anderen) ",
+      "image": "assets/apfel-scheiben.png"
+    },
+    {
+      "text": "Hinzu kommt 1 Päckchen Backpulver und 1 Päckchen Vanilinpulver",
+      "image": "assets/apfel-scheiben.png"
+    },
+    {
+      "text": "Hinzu kommt 20 ml Milch",
+      "image": "assets/apfel-scheiben.png"
+    },
+    {
+      "text": "... und eine Prise Salz",
+      "image": "assets/apfel-scheiben.png"
+    },
+    {
+      "text": "Alle Zutaten mit einem Rührbesen oder Handbesen gut durchmischen \n und für mindestens 30 min im Kühlschrank ruhen lassen",
+      "image": "assets/apfel-scheiben.png"
+    },
+    {
+      "text": "In der Zwischenzeit die 3 Äpfel waschen und in dünne Scheiben schneiden \n ohne die Schale zu entfernen",
+      "image": "assets/apfel-scheiben.png"
+    },
+    {
+      "text": "Fette und bemehle eine ca 25 cm Form aus",
+      "image": "assets/apfel-scheiben.png"
+    },
+    {
+      "text": "Nachdem der Mürbeteig aus dem Kühlschrank genommen wurde, rolle ihn in der From aus",
+      "image": "assets/apfel-scheiben.png"
+    },
+    {
+      "text": "Füge  nach belieben Aprikosenmarmelade hinzu",
+      "image": "assets/apfel-scheiben.png"
+    },
+    {
+      "text": "Lege die dünnen Scheiben geschnittenen Äpfel mit der gesamten Schale da drauf \n (um eine Rose zu formen) \n Wechsle eine Runde Äpfel mit einer Runde Mürbeteig ab",
+      "image": "assets/apfel-scheiben.png"
+    },
+    {
+      "text": "Zuletzt mit Kristallzucker bestreuen",
+      "image": "assets/apfel-scheiben.png"
+    },
+    {
+      "text": "Bei 180° für 30-35 Minuten im mittleren unteren Bereich des Ofens backen",
+      "image": "assets/apfel-scheiben.png"
+    },
+    {
+      "text": "Der Kuchen ist fertig, wenn die Oberfläche goldbraun ist",
       "image": "assets/apfel-scheiben.png"
     }
   ]
