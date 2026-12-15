@@ -21,6 +21,7 @@ const BUTTONS = [
     }
 ]
 
+
 const { Engine, Bodies, Body, Composite, Sleeping } = Matter;
 
 const home = document.getElementById('home');
