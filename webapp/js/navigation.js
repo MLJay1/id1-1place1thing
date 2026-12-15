@@ -4,7 +4,7 @@ const NAV_ITEMS = [
     { label: 'Startseite',         href: '../index.html',        icon: '../assets/icons/home.svg' },
     { label: 'Kalender',           href: 'kalender.html',        icon: '../assets/icons/calendar.svg' },
     { label: 'Foodguide',          href: 'foodguide.html',       icon: '../assets/icons/foodReview.svg' },
-    { label: 'Rezepte',            href: '../rezepte.html',      icon: '../assets/icons/recipes.svg' },
+    { label: 'Rezepte',            href: 'Rezepte/Index_Rezept.html',      icon: '../assets/icons/recipes.svg' },
     { label: 'Hinter der Kulisse', href: 'hinterKulisse.html',   icon: '../assets/icons/behindTheScenes.svg' },
 ];
 
