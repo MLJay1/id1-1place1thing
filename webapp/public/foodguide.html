@@ -1,10 +1,83 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="de" class="page-sub">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sigmar&family=Sura:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Web Awesome (wie index.html) -->
+    <link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@3.15.0/styles/themes/default.css">
+    <script type="module" src="https://ka-f.webawesome.com/webawesome@3.15.0/webawesome.loader.js"></script>
+    <link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@3.15.0/styles/utilities.css">
+    <link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@3.15.0/styles/native.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/skeleton.css">
+    <link rel="stylesheet" href="../css/tokens.css">
+
+    <title>Foodguide · Wochenmarkt Ulm</title>
+    <script defer src="../js/foodguide.js"></script>
+    <script defer src="../js/navigation.js"></script>
 </head>
 <body>
+<!--   Header: Kategorien bleiben oben stehen, Reels blenden darunter aus   -->
+<div class="header header--sticky">
+    <h1 class="visually-hidden">Foodguide</h1>
+    <ul class="category-list">
+            <li><button class="category" type="button" aria-pressed="false" data-category="imbiss">
+                <span class="category-icon"></span>Imbiss
+            </button></li>
+            <li><button class="category" type="button" aria-pressed="false" data-category="kaffee">
+                <span class="category-icon"></span>Kaffee
+            </button></li>
+            <li><button class="category" type="button" aria-pressed="false" data-category="baecker">
+                <span class="category-icon"></span>Bäcker
+            </button></li>
+    </ul>
+    <h2 class="feed-title">Unsere Empfehlungen:</h2>
+</div>
 
+<main>
+    <ul class="reel-list">
+        <li class="reel" data-category="imbiss">
+            <!-- <video src="..." loop muted playsinline preload="none"></video> -->
+            <button class="play-button" type="button" aria-label="Video abspielen: Dennete Reccia">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+            </button>
+            <h3 class="reel-title">Dennete Reccia</h3>
+        </li>
+        <li class="reel" data-category="kaffee">
+            <!-- <video src="..." loop muted playsinline preload="none"></video> -->
+            <button class="play-button" type="button" aria-label="Video abspielen: Platzhalter Kaffee">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+            </button>
+            <h3 class="reel-title">Platzhalter Kaffee</h3>
+        </li>
+        <li class="reel" data-category="baecker">
+            <!-- <video src="..." loop muted playsinline preload="none"></video> -->
+            <button class="play-button" type="button" aria-label="Video abspielen: Platzhalter Bäcker">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+            </button>
+            <h3 class="reel-title">Platzhalter Bäcker</h3>
+        </li>
+        <li class="reel" data-category="imbiss">
+            <!-- <video src="..." loop muted playsinline preload="none"></video> -->
+            <button class="play-button" type="button" aria-label="Video abspielen: Platzhalter Imbiss">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+            </button>
+            <h3 class="reel-title">Platzhalter Imbiss</h3>
+        </li>
+    </ul>
+    <p class="empty-hint" id="empty-hint" hidden>Für diese Kategorie gibt es noch keine Videos.</p>
+</main>
+
+<!--   Navigation (wird von js/navigation.js befüllt)   -->
+<nav class="nav" aria-label="Hauptnavigation"></nav>
+
+<!--    Footer  -->
+<div class="footer">Ferdinand, Johann, Julia, Wiktoria</div>
 </body>
 </html>
