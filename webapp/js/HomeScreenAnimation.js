@@ -14,7 +14,7 @@ const BUTTONS = [
         label: 'aubergine',  action: () => location.href = '/public/hinterKulisse.html'
     },
     {
-      label: 'birne', action: () => location.href = '/public/nachhalitgkeit.html'
+      label: 'birne', action: () => location.href = '/public/nachhaltigkeit.html'
     },
     {
         label: 'tomate', action: () => location.href = '/public/foodguide.html'
