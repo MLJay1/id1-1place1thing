@@ -20,7 +20,7 @@ const BUTTONS = [
         label: 'tomate', action: () => location.href = '/public/foodguide.html'
     },
     {
-        label: 'zwiebel', action: () => location.href = '../rezepte_index.html'
+        label: 'zwiebel', action: () => location.href = '../public/Rezepte/rezepte_index.html'
     }
 ]
 

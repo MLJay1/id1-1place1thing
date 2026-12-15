@@ -3,7 +3,7 @@
 let alleRezepte = [];
 
 async function init() {
-    const response = await fetch("content/rezepte.json");
+    const response = await fetch("content/rezepte/apfelkuchen.json");
     const content = await response.json();
 
     document.querySelector("#header").textContent = content["title"];
