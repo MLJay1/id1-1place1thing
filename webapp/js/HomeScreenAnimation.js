@@ -8,19 +8,16 @@ const ASSETS = ['assets/fruechte/apfel.svg',
 // Früchte als Buttons
 const BUTTONS = [
     {
-        label: 'apfel', action: () => location.href = '/webapp/public/subpage1.html'
+        label: 'apfel', action: () => location.href = '../webapp/public/kalender.html'
     },
     {
-        label: 'aubergine',  action: () => location.href = '/public/hinterKulisse.html'
+        label: 'aubergine',  action: () => location.href = '../webapp/public/hinterKulisse.html'
     },
     {
-      label: 'birne', action: () => location.href = '/public/nachhaltigkeit.html'
+        label: 'tomate', action: () => location.href = '../webapp/public/foodguide.html'
     },
     {
-        label: 'tomate', action: () => location.href = '/public/foodguide.html'
-    },
-    {
-        label: 'zwiebel', action: () => location.href = '../rezepte.html'
+        label: 'zwiebel', action: () => location.href = '../webapp/rezepte.html'
     }
 ]
 
