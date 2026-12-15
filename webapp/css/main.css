@@ -402,3 +402,282 @@ html.page-sub {
 .reel.is-playing .play-button { opacity: 0; }
 .reel.is-playing:hover .play-button,
 .reel.is-playing .play-button:focus-visible { opacity: 1; }
+
+/* ---- Rezepte (public/Rezepte/Index_Rezept.html) ------------------------ */
+html.page-rezepte { --hue: 44; }          /* Fokusringe & Neutrals passend zum Gelb */
+
+.page-rezepte main { max-width: 26rem; }
+
+/* Suchfeld */
+.recipe-search {
+    position: relative;
+    margin-bottom: var(--space-s);
+}
+.recipe-search svg {
+    position: absolute;
+    left: var(--space-s);
+    top: 50%;
+    translate: 0 -50%;
+    width: 1.3em;
+    height: 1.3em;
+    color: var(--neutral-900);
+    pointer-events: none;
+}
+.recipe-search input {
+    width: 100%;
+    padding: var(--space-xs) var(--space-s) var(--space-xs) calc(var(--space-s) * 2 + 1.3em);
+    font-family: var(--font-display);
+    font-size: var(--step-0);
+    color: var(--neutral-900);
+    background: var(--yellow-300);
+    border: 0;
+    border-radius: var(--radius-l);
+    appearance: none;
+}
+.recipe-search input::placeholder { color: var(--neutral-900); opacity: 1; }
+.recipe-search input::-webkit-search-cancel-button { cursor: pointer; }
+
+/* Filter: horizontal scrollbare Kreise, gehen rechts über den Rand hinaus */
+.filter-list {
+    list-style: none;
+    display: flex;
+    gap: var(--space-s);
+    margin: 0 calc(var(--page-pad) * -1) var(--space-l) 0;
+    padding: var(--space-3xs) var(--page-pad) var(--space-3xs) var(--space-3xs);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+}
+.filter-list::-webkit-scrollbar { display: none; }
+.filter-list li { flex: none; scroll-snap-align: start; }
+
+.filter {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-3xs);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-family: var(--font-display);
+    font-size: var(--step--1);
+    line-height: var(--leading-tight);
+    cursor: pointer;
+}
+.filter-icon {
+    display: block;
+    width: var(--filter-size);
+    aspect-ratio: 1;
+    border-radius: var(--radius-round);
+    background: var(--yellow-500);
+    overflow: hidden;
+    transition: box-shadow var(--duration-fast) var(--ease-out),
+                scale var(--duration-fast) var(--ease-out);
+}
+.filter-icon img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.filter:hover .filter-icon { scale: 1.05; }
+.filter[aria-pressed="true"] .filter-icon {
+    box-shadow: 0 0 0 var(--border-thick) var(--neutral-0),
+                0 0 0 calc(var(--border-thick) * 2.5) var(--yellow-700);
+}
+
+/* Rezeptliste */
+.recipe-list {
+    list-style: none;
+    display: grid;
+    justify-items: center;
+    gap: var(--space-xl);
+}
+.recipe-card {
+    width: min(100%, var(--card-width));
+    display: grid;
+    gap: var(--space-3xs);
+}
+.recipe-card .media {
+    aspect-ratio: 1;
+    margin-bottom: var(--space-s);
+    background: var(--yellow-500);
+    border-radius: var(--radius-l);
+}
+.page-sub .recipe-card h2 { font-size: var(--step-1); }
+.recipe-card p { font-size: var(--step--1); }
+.recipe-meta { font-size: var(--step--1); }
+
+.recipe-button {
+    display: block;
+    margin-top: var(--space-s);
+    padding: var(--space-2xs) var(--space-s);
+    font-family: var(--font-display);
+    font-size: var(--step-0);
+    text-align: center;
+    text-decoration: none;
+    color: var(--neutral-900);
+    background: var(--yellow-600);
+    border-radius: var(--radius-l);
+    transition: background var(--duration-fast) var(--ease-out);
+}
+.page-sub .recipe-button:hover { color: var(--neutral-900); background: var(--yellow-700); }
+
+.recipe-empty { text-align: center; color: var(--neutral-500); }
+/* ---- Rezept-Übersicht (public/Rezepte/rezept_overview.html) ------------ */
+.page-rezepte .recipe-overview {
+    max-width: 28rem;
+    padding: var(--space-2xs) var(--space-2xs) 0;
+}
+/* Platz, damit der letzte Schritt nicht unter dem festen Button verschwindet */
+.page-rezepte:has(.recipe-overview) body {
+    padding-bottom: calc(var(--start-button-height) + var(--space-xl));
+}
+
+.recipe-hero {
+    aspect-ratio: 1;
+    margin-bottom: var(--space-m);
+    background: var(--yellow-500);
+    border-radius: var(--radius-l);
+    overflow: hidden;
+}
+.recipe-hero img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.recipe-hero img:not([src]) { display: none; }   /* kein kaputtes Bild-Symbol */
+
+.recipe-text {
+    width: min(100%, var(--recipe-text-width));
+    margin-inline: auto;
+    display: grid;
+    gap: var(--space-s);
+    font-size: var(--step--1);
+}
+.page-sub .recipe-text h1 { font-size: var(--step-2); }
+.recipe-text h2 {
+    font-family: var(--font-text);
+    font-size: var(--step--1);
+    font-weight: 400;
+}
+.recipe-text .recipe-meta { color: var(--neutral-500); }
+
+.ingredient-list { list-style: none; padding: 0; }
+.instruction-list {
+    padding-left: 1.5em;
+    display: grid;
+    gap: var(--space-s);
+}
+.instruction-list li { white-space: pre-line; }   /* \n aus der JSON als Zeilenumbruch */
+
+/* Fester Button unten, Inhalt läuft darunter aus */
+.start-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    padding: var(--space-l) var(--space-s) max(var(--space-s), env(safe-area-inset-bottom));
+    background: linear-gradient(transparent, var(--neutral-0) 50%);
+    pointer-events: none;
+}
+.start-bar .recipe-button {
+    width: min(100%, var(--recipe-text-width));
+    min-height: var(--start-button-height);
+    margin: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: auto;
+}
+
+/* ---- Rezept-Schritte (public/Rezepte/rezept_steps.html) ---------------- */
+.page-rezepte:has(.recipe-steps) body { padding-bottom: 0; }
+
+.page-rezepte .recipe-steps {
+    max-width: 28rem;
+    min-height: 100svh;
+    padding: var(--space-2xs);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Bild mit Titel oben links darauf */
+.step-hero { position: relative; margin-bottom: 0; }
+.step-hero::after {                       /* Lesbarkeit des Titels auf Fotos */
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 40%;
+    background: linear-gradient(color-mix(in srgb, var(--yellow-500) 70%, transparent), transparent);
+    pointer-events: none;
+}
+.page-sub .step-hero h1 {
+    position: absolute;
+    z-index: 1;
+    top: var(--space-l);
+    left: var(--space-l);
+    right: var(--space-l);
+    font-size: var(--step-1);
+}
+
+/* Fortschrittspunkte mit Linie dahinter */
+.step-dots {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    gap: var(--space-xs);
+    width: fit-content;
+    max-width: 100%;
+    margin: var(--space-s) auto 0;
+}
+.step-dots::before {
+    content: "";
+    position: absolute;
+    inset: 50% calc(var(--dot-size) / 2) auto;
+    height: var(--dot-line);
+    background: var(--neutral-300);
+}
+.step-dot {
+    position: relative;
+    flex: 0 1 var(--dot-size);
+    min-width: 0.4rem;
+    aspect-ratio: 1;
+    border-radius: var(--radius-round);
+    background: var(--neutral-300);
+    transition: background var(--duration-fast) var(--ease-out),
+                scale var(--duration-fast) var(--ease-out);
+}
+.step-dot.is-done { background: var(--yellow-600); }
+.step-dot.is-current { background: var(--yellow-600); scale: 1.25; }
+
+/* Schritt mit Pfeilen, mittig im Restplatz */
+.step-row {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    padding-block: var(--space-l);
+    touch-action: pan-y;                   /* senkrecht scrollen, waagerecht wischen */
+}
+.step-text {
+    flex: 1;
+    font-size: var(--step-0);
+    white-space: pre-line;                 /* \n aus der JSON als Zeilenumbruch */
+}
+.step-text.is-entering-next { animation: step-in-next var(--duration-slow) var(--ease-out); }
+.step-text.is-entering-prev { animation: step-in-prev var(--duration-slow) var(--ease-out); }
+@keyframes step-in-next { from { opacity: 0; translate: 1.5rem 0; } }
+@keyframes step-in-prev { from { opacity: 0; translate: -1.5rem 0; } }
+
+.page-sub .caret {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: var(--caret-size);
+    aspect-ratio: 1;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-round);
+    background: none;
+    color: var(--neutral-900);
+    cursor: pointer;
+    transition: background var(--duration-fast) var(--ease-out);
+}
+.page-sub .caret:hover { background: var(--yellow-100); }
+.caret svg { width: 1.5rem; height: 1.5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+    .step-text { animation: none !important; }
+}

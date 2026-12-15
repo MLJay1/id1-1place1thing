@@ -1,9 +1,10 @@
 ﻿// Assets: Bildpfade, z. B. 'img/frucht.png'
-const ASSETS = ['assets/fruechte/apfel.svg',
+const ASSETS = [
+    'assets/fruechte/apfel.svg',
     'assets/fruechte/aubergine.svg',
-    'assets/fruechte/birne.svg',
     'assets/fruechte/tomate.svg',
-    'assets/fruechte/zwiebel.svg'];
+    'assets/fruechte/zwiebel.svg'
+];
 
 // Früchte als Buttons
 const BUTTONS = [
@@ -17,7 +18,7 @@ const BUTTONS = [
         label: 'tomate', action: () => location.href = '../webapp/public/foodguide.html'
     },
     {
-        label: 'zwiebel', action: () => location.href = '../webapp/rezepte.html'
+        label: 'zwiebel', action: () => location.href = '../webapp/public/Rezepte/Index_Rezept.html'
     }
 ]
 
@@ -43,7 +44,7 @@ const right = Bodies.rectangle(width + WALL / 2, 0, WALL, 10000, options);
 Composite.add(engine.world, [floor, left, right]);
 
 // Anzahl an Elementen
-const MAX_ITEMS = 5;
+const MAX_ITEMS = 4;
 const sizeFactor = () => (width < 600 ? 1 : 2);   // kleiner auf dem Handy
 
 function spawn() {

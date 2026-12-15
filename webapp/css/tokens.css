@@ -61,4 +61,21 @@
 
     --font-display: "Sigmar", var(--font-sans);
     --font-text: "Sura", var(--font-serif);
+
+    /* Rezepte: Gelb-Skala (Kissabel-Gelb). Eigener Ton, nicht an --hue gebunden. */
+    --yellow-100: hsl(44 100% 92%);
+    --yellow-300: hsl(42 100% 75%);   /* Suchfeld */
+    --yellow-500: hsl(44 100% 59%);   /* Bild-Platzhalter, Filterkreise */
+    --yellow-600: hsl(46 100% 50%);   /* Button */
+    --yellow-700: hsl(40 100% 42%);   /* Hover, aktiver Filter */
+
+    /* Rezepte: Komponentenmaße */
+    --radius-l: 1rem;                  /* Karten-Bild, Suchfeld */
+    --filter-size: 3.75rem;            /* Durchmesser Filterkreis */
+    --card-width: 16rem;               /* Rezeptkarte */
+    --recipe-text-width: 20rem;        /* Textspalte der Rezept-Übersicht */
+    --start-button-height: 3rem;       /* fester "Starte Rezept"-Button */
+    --dot-size: 0.85rem;               /* Fortschrittspunkt */
+    --dot-line: 1px;                   /* Verbindungslinie der Punkte */
+    --caret-size: 2.75rem;             /* Touch-Ziel der Vor/Zurück-Pfeile */
 }

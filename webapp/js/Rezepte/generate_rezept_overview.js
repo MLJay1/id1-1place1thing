@@ -11,7 +11,12 @@ async function init() {
     const recipe = await response.json();
 
     document.title = recipe["title"];
-    document.querySelector("#titelbild").src = recipe["title-picture"];
+    // Ohne Bild bleibt der gelbe Kasten als Platzhalter stehen
+    if (recipe["title-picture"]) {
+        const titelbild = document.querySelector("#titelbild");
+        titelbild.src = recipe["title-picture"];
+        titelbild.alt = recipe["title"];
+    }
     document.querySelector("#titel").textContent = recipe["title"];
     document.querySelector("#beschreibung").textContent = recipe["description"];
     document.querySelector("#dauer").textContent = recipe["duration"];

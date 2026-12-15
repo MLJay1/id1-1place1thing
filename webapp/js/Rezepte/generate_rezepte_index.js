@@ -1,6 +1,8 @@
-﻿// Startseite: lädt rezepte.json, dann jedes Rezept, und baut die Karten.
+﻿// Rezepte-Startseite: lädt rezepte.json, dann jedes Rezept, und baut Filter + Karten.
 
 let alleRezepte = [];
+let suchtext = "";
+let aktiveKategorie = null;   // null = alle
 
 async function init() {
     const response = await fetch("/webapp/content/rezepte.json");
@@ -17,16 +19,57 @@ async function init() {
         })
     );
 
-    zeigeRezepte(alleRezepte);
+    zeigeFilter(content["categories"] ?? []);
+    aktualisiere();
 
     // Suche: filtert nach Titel
     document.querySelector("#suche").addEventListener("input", (event) => {
-        const suchtext = event.target.value.toLowerCase().trim();
-        const treffer = alleRezepte.filter((r) =>
-            r["title"].toLowerCase().includes(suchtext)
-        );
-        zeigeRezepte(treffer);
+        suchtext = event.target.value.toLowerCase().trim();
+        aktualisiere();
     });
+}
+
+// Kreise oben: ein Klick aktiviert die Kategorie, ein zweiter hebt sie wieder auf
+function zeigeFilter(kategorien) {
+    const liste = document.querySelector("#filter-list");
+
+    for (const kategorie of kategorien) {
+        const li = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "filter";
+        button.dataset.category = kategorie["id"];
+        button.setAttribute("aria-pressed", "false");
+
+        const icon = document.createElement("span");
+        icon.className = "filter-icon";
+        if (kategorie["icon"]) {
+            const img = document.createElement("img");
+            img.src = kategorie["icon"];
+            img.alt = "";
+            icon.append(img);
+        }
+        button.append(icon, kategorie["label"]);
+
+        button.addEventListener("click", () => {
+            aktiveKategorie = aktiveKategorie === kategorie["id"] ? null : kategorie["id"];
+            for (const b of liste.querySelectorAll(".filter")) {
+                b.setAttribute("aria-pressed", String(b.dataset.category === aktiveKategorie));
+            }
+            aktualisiere();
+        });
+
+        li.append(button);
+        liste.append(li);
+    }
+}
+
+function aktualisiere() {
+    const treffer = alleRezepte.filter((r) =>
+        r["title"].toLowerCase().includes(suchtext) &&
+        (aktiveKategorie === null || r["category"] === aktiveKategorie)
+    );
+    zeigeRezepte(treffer);
 }
 
 function zeigeRezepte(rezepte) {
@@ -34,40 +77,42 @@ function zeigeRezepte(rezepte) {
     liste.innerHTML = "";
 
     for (const recipe of rezepte) {
-        const card = document.createElement("wa-card");
-        card.className = "card-overview";
+        const li = document.createElement("li");
+        li.className = "recipe-card";
 
-        const img = document.createElement("img");
-        img.slot = "media";
-        img.src = recipe["title-picture"];
-        img.alt = recipe["title"];
-        card.append(img);
+        const media = document.createElement("div");
+        media.className = "media";
+        if (recipe["title-picture"]) {
+            const img = document.createElement("img");
+            img.src = recipe["title-picture"];
+            img.alt = "";
+            media.append(img);
+        }
 
-        const title = document.createElement("strong");
+        const title = document.createElement("h2");
         title.textContent = recipe["title"];
-        card.append(title);
 
         const desc = document.createElement("p");
         desc.textContent = recipe["description"];
-        card.append(desc);
 
-        const dauer = document.createElement("small");
+        const dauer = document.createElement("span");
+        dauer.className = "recipe-meta";
         dauer.textContent = `Dauer: ${recipe["duration"]}`;
-        card.append(dauer);
 
-        const button = document.createElement("wa-button");
-        button.slot = "footer";
-        button.setAttribute("variant", "brand");
-        button.setAttribute("pill", "");
-        button.setAttribute("href", `rezept_overview.html?id=${recipe.id}`);
-        button.textContent = "Zum Rezept";
-        card.append(button);
+        const link = document.createElement("a");
+        link.className = "recipe-button";
+        link.href = `rezept_overview.html?id=${recipe.id}`;
+        link.textContent = "Zum Rezept";
 
-        liste.append(card);
+        li.append(media, title, desc, dauer, link);
+        liste.append(li);
     }
 
     if (rezepte.length === 0) {
-        liste.textContent = "Keine Rezepte gefunden.";
+        const leer = document.createElement("li");
+        leer.className = "recipe-empty";
+        leer.textContent = "Keine Rezepte gefunden.";
+        liste.append(leer);
     }
 }
 

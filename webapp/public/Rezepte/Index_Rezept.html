@@ -1,33 +1,36 @@
 ﻿<!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="page-sub page-rezepte">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Rezepte</title>
 
-  <!-- Web Awesome -->
-  <link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@3.15.0/styles/themes/default.css">
-  <script type="module" src="https://ka-f.webawesome.com/webawesome@3.15.0/webawesome.loader.js"></script>
-  <link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@3.15.0/styles/utilities.css">
-  <link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@3.15.0/styles/native.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sigmar&family=Sura:wght@400;700&display=swap" rel="stylesheet">
 
   <!-- eigene Styles -->
-  <link rel="stylesheet" href="/webapp/css/main.css">
-  <link rel="stylesheet" href="/webapp/css/skeleton.css">
   <link rel="stylesheet" href="/webapp/css/tokens.css">
-  <link rel="stylesheet" href="/webapp/css/rezepte.css">
+  <link rel="stylesheet" href="/webapp/css/main.css">
 
   <!-- Scripts -->
-<!--  <script defer src="js/nav.js"></script>-->
   <script defer src="/webapp/js/Rezepte/generate_rezepte_index.js"></script>
 </head>
 <body>
-<div class="container">
-  <h1 id="header" class="header"></h1>
+<main>
+  <h1 id="header" class="visually-hidden">Rezepte</h1>
 
-  <wa-input id="suche" type="search" placeholder="Rezepte suchen ..." pill clearable></wa-input>
+  <form class="recipe-search" role="search" onsubmit="return false">
+    <label for="suche" class="visually-hidden">Rezepte suchen</label>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+      <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+    </svg>
+    <input id="suche" type="search" placeholder="Rezepte suchen..." autocomplete="off">
+  </form>
 
-  <div id="rezept-list" class="wa-grid"></div>
-</div>
+  <ul id="filter-list" class="filter-list" aria-label="Kategorien"></ul>
+
+  <ul id="rezept-list" class="recipe-list"></ul>
+</main>
 </body>
 </html>

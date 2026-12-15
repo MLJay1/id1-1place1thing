@@ -1,41 +1,42 @@
 ﻿<!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="page-sub page-rezepte">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Rezept - Übersicht</title>
 
-  <!-- Web Awesome -->
-  <link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@3.15.0/styles/themes/default.css">
-  <script type="module" src="https://ka-f.webawesome.com/webawesome@3.15.0/webawesome.loader.js"></script>
-  <link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@3.15.0/styles/utilities.css">
-  <link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@3.15.0/styles/native.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sigmar&family=Sura:wght@400;700&display=swap" rel="stylesheet">
 
   <!-- eigene Styles -->
-  <link rel="stylesheet" href="/webapp/css/main.css">
-  <link rel="stylesheet" href="/webapp/css/skeleton.css">
   <link rel="stylesheet" href="/webapp/css/tokens.css">
-  <link rel="stylesheet" href="/webapp/css/rezepte.css">
+  <link rel="stylesheet" href="/webapp/css/main.css">
 
   <!-- Scripts -->
-<!--  <script defer src="js/nav.js"></script>-->
   <script defer src="/webapp/js/Rezepte/generate_rezept_overview.js"></script>
 </head>
 <body>
-<div class="container">
-  <img id="titelbild" class="titelbild" alt="">
+<main class="recipe-overview">
+  <div class="recipe-hero">
+    <img id="titelbild" alt="">
+  </div>
 
-  <h1 id="titel"></h1>
-  <p id="beschreibung"></p>
-  <p class="meta"><span id="dauer"></span> · <span id="schwierigkeit"></span></p>
+  <div class="recipe-text">
+    <h1 id="titel"></h1>
+    <p id="beschreibung"></p>
+    <p class="recipe-meta"><span id="dauer"></span> · <span id="schwierigkeit"></span></p>
 
-  <h2>Zutaten</h2>
-  <ul id="zutaten"></ul>
+    <h2 class="visually-hidden">Zutaten</h2>
+    <ul id="zutaten" class="ingredient-list"></ul>
 
-  <h2>Anleitung</h2>
-  <ol id="anleitung"></ol>
+    <h2>Anleitung:</h2>
+    <ol id="anleitung" class="instruction-list"></ol>
+  </div>
+</main>
 
-  <wa-button id="start" variant="brand" pill>Starte Rezept</wa-button>
+<div class="start-bar">
+  <a id="start" class="recipe-button" href="#">Starte Rezept</a>
 </div>
 </body>
 </html>

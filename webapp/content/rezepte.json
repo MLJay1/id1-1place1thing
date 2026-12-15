@@ -1,7 +1,29 @@
-﻿{
+{
   "title": "Kochrezepte",
   "recipes": [
     "apfelkuchen",
     "kein-apfelkuchen"
+  ],
+  "categories": [
+    {
+      "id": "kuchen",
+      "label": "Kuchen"
+    },
+    {
+      "id": "hauptgericht",
+      "label": "Hauptgericht"
+    },
+    {
+      "id": "salat",
+      "label": "Salat"
+    },
+    {
+      "id": "suppe",
+      "label": "Suppe"
+    },
+    {
+      "id": "snack",
+      "label": "Snack"
+    }
   ]
 }
