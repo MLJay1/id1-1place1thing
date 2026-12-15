@@ -58,4 +58,7 @@
     --duration-fast: 120ms;
     --duration-slow: 300ms;
     --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    --font-display: "Sigmar", var(--font-sans);
+    --font-text: "Sura", var(--font-serif);
 }
