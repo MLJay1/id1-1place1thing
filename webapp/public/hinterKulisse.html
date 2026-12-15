@@ -1,10 +1,58 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="de" class="page-kulisse">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sigmar&family=Sura:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Web Awesome (wie index.html) -->
+    <link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@3.15.0/styles/themes/default.css">
+    <script type="module" src="https://ka-f.webawesome.com/webawesome@3.15.0/webawesome.loader.js"></script>
+    <link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@3.15.0/styles/utilities.css">
+    <link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@3.15.0/styles/native.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/skeleton.css">
+    <link rel="stylesheet" href="../css/tokens.css">
+    <title>Hinter der Kulisse · Wochenmarkt Ulm</title>
+    <script defer src="../js/hinterKulisse.js"></script>
 </head>
 <body>
+<!--   Header   -->
+<div class="header"></div>
 
+<main>
+    <form class="kulisse-search" role="search" onsubmit="return false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="article-search" placeholder="Artikel finden…" aria-label="Artikel finden" autocomplete="off">
+    </form>
+
+    <ul class="article-list" id="article-list">
+        <li class="article-card">
+            <a class="media" href="hinterKulisse-artikel.html" aria-hidden="true" tabindex="-1" style="display:block"></a>
+            <h2><a href="hinterKulisse-artikel.html">Wo die Pilze herkommen - Burgpilz</a></h2>
+            <span class="article-meta">12.12.2098 · 5-10 Min</span>
+            <p>Ein Blick hinter die Kulissen vom Stand Burgpilz - Wo die Pilze angebaut werden, der Weg zum Wochenmarkt, und alles drum und dran.</p>
+            <a class="more-link" href="hinterKulisse-artikel.html">Mehr erfahren →</a>
+        </li>
+        <li class="article-card">
+            <a class="media" href="hinterKulisse-artikel.html" aria-hidden="true" tabindex="-1" style="display:block"></a>
+            <h2><a href="hinterKulisse-artikel.html">Was hat Laura für Obst &amp; Gemüse?</a></h2>
+            <span class="article-meta">Sigmar Pilz · 15-20 Min</span>
+            <p>Platzhaltertext: Was an Lauras Stand im Angebot ist und woher es kommt.</p>
+            <a class="more-link" href="hinterKulisse-artikel.html">Mehr erfahren →</a>
+        </li>
+    </ul>
+    <p class="empty-hint" id="empty-hint" hidden>Keine Artikel gefunden. Versuch einen anderen Suchbegriff.</p>
+</main>
+
+<!--   Navigation (noch leer)   -->
+<nav class="nav" aria-label="Hauptnavigation"></nav>
+
+<!--    Footer  -->
+<div class="footer"></div>
 </body>
 </html>
