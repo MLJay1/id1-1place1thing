@@ -1,0 +1,33 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rezepte</title>
+
+  <!-- Web Awesome -->
+  <link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@3.15.0/styles/themes/default.css">
+  <script type="module" src="https://ka-f.webawesome.com/webawesome@3.15.0/webawesome.loader.js"></script>
+  <link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@3.15.0/styles/utilities.css">
+  <link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@3.15.0/styles/native.css">
+
+  <!-- eigene Styles -->
+  <link rel="stylesheet" href="/webapp/css/main.css">
+  <link rel="stylesheet" href="/webapp/css/skeleton.css">
+  <link rel="stylesheet" href="/webapp/css/tokens.css">
+  <link rel="stylesheet" href="/webapp/css/rezepte.css">
+
+  <!-- Scripts -->
+<!--  <script defer src="js/nav.js"></script>-->
+  <script defer src="/webapp/js/Rezepte/generate_rezepte_index.js"></script>
+</head>
+<body>
+<div class="container">
+  <h1 id="header" class="header"></h1>
+
+  <wa-input id="suche" type="search" placeholder="Rezepte suchen ..." pill clearable></wa-input>
+
+  <div id="rezept-list" class="rezept-grid"></div>
+</div>
+</body>
+</html>

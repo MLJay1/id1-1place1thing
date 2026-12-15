@@ -1,0 +1,131 @@
+﻿/* Gemeinsame Styles für Start-, Übersichts- und Schrittseite */
+
+:root {
+    --gelb: #ffc72c;
+    --grau: #ddd;
+}
+
+body {
+    margin: 0;
+    padding-bottom: 90px; /* Platz für die untere Navigationsleiste */
+}
+
+.container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+/* ---------- Startseite ---------- */
+
+.header {
+    margin-top: 0;
+}
+
+#suche {
+    margin-bottom: 16px;
+}
+
+.rezept-grid {
+    display: grid;
+    gap: 24px;
+}
+
+.card-overview {
+    width: 100%;
+}
+
+.card-overview img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    background: var(--gelb);
+}
+
+/* ---------- Übersichtsseite ---------- */
+
+.titelbild {
+    display: block;
+    width: 100%;
+    max-height: 320px;
+    object-fit: cover;
+    border-radius: 12px;
+    background: var(--gelb);
+}
+
+.meta {
+    color: #666;
+}
+
+#anleitung li {
+    white-space: pre-line; /* \n aus der JSON als Zeilenumbruch */
+    margin-bottom: 8px;
+}
+
+#start {
+    display: block;
+    margin-top: 24px;
+}
+
+/* ---------- Schritt-Ansicht ---------- */
+
+.punkte {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.punkt {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--grau);
+}
+
+.punkt.aktiv {
+    background: var(--gelb);
+}
+
+.schritt-zeile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#schritt-text {
+    flex: 1;
+    margin: 0;
+    white-space: pre-line; /* \n aus der JSON als Zeilenumbruch */
+}
+
+.pfeil {
+    font-size: 2rem;
+    line-height: 1;
+    text-decoration: none;
+    color: inherit;
+    padding: 8px;
+}
+
+/* ---------- Untere Navigationsleiste ---------- */
+
+.bottom-nav {
+    position: fixed;
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+    width: calc(100% - 24px);
+    max-width: 456px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 10px 0;
+    background: #eee;
+    border-radius: 12px;
+}
+
+.bottom-nav a {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+}

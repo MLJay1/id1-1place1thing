@@ -1,7 +1,15 @@
 ﻿async function init() {
+
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+    const schritt = parseInt(params.get("schritt") ?? "1", 10);
+
+
     // lade content datei
     const response = await fetch("content/rezepte.json");
     const content = await response.json();
+
+
 
     // wählt elemente, zum ändern, aus
     const header = document.querySelector("#header");
