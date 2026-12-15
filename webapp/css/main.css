@@ -71,3 +71,257 @@ li.menu-item {
 
 }
 
+/* Navigation: schwebende Leiste unten, befüllt von js/navigation.js, leer = ausgeblendet */
+.page-kulisse .nav {
+    position: fixed;
+    inset: auto var(--space-s) max(var(--space-s), env(safe-area-inset-bottom));
+    z-index: 10;
+    max-width: 36rem;
+    margin-inline: auto;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: var(--space-2xs);
+    min-height: 4.5rem;
+    padding: var(--space-2xs) var(--space-xs);
+    border-radius: var(--radius-m);
+    background: color-mix(in srgb, var(--neutral-100) 50%, transparent);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+.page-kulisse .nav:empty { display: none; }
+ 
+.nav-item {
+    flex: 0 1 3rem;
+    display: grid;
+    place-items: center;
+    min-width: 2.75rem;                    /* Touch-Ziel */
+    aspect-ratio: 1;
+    transition: flex-basis var(--duration-slow) var(--ease-out),
+                scale var(--duration-fast) var(--ease-out);
+}
+.nav-item img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.nav-item:hover { scale: 1.1; }
+.nav-item[aria-current="page"] { flex-basis: 4rem; }   /* aktive Seite größer */
+ 
+
+/* ==========================================================================
+   Hinter der Kulisse (public/hinterKulisse.html + Artikelseite)
+   Alles auf .page-kulisse (class am <html>) gescoped, damit Startseite und
+   Skeleton-Defaults der anderen Seiten unberührt bleiben.
+   ========================================================================== */
+ 
+html.page-kulisse {
+    font-size: 100%;                       /* skeleton setzt 62.5%, das bricht die rem-Tokens */
+    /* Abweichung von tokens.css, bitte im Decision Record klären:
+       Design ist grün (Hue ~153), tokens.css hat Hue 215. */
+    --hue: 153;
+    /* Neu, nicht in tokens.css: Schriften */
+    --font-display: "Sigmar", var(--font-sans);
+    --font-text: "Sura", var(--font-serif);
+    --page-pad: var(--space-m);
+}
+ 
+.page-kulisse body {
+    font-family: var(--font-text);
+    font-size: var(--step-0);
+    line-height: var(--leading-body);
+    color: var(--neutral-900);
+    background: var(--neutral-0);
+    padding-bottom: var(--space-2xl);      /* Platz für die schwebende Navigation */
+}
+ 
+.page-kulisse h1,
+.page-kulisse h2 {
+    font-family: var(--font-display);
+    font-weight: 400;                      /* Sigmar hat nur einen Schnitt */
+    letter-spacing: 0;
+    line-height: var(--leading-tight);
+    margin: 0;
+}
+.page-kulisse h1 { font-size: var(--step-3); }
+.page-kulisse h2 { font-size: var(--step-2); }
+.page-kulisse p  { margin: 0; max-width: var(--measure); }
+ 
+.page-kulisse a { color: inherit; }
+.page-kulisse a:hover { color: var(--primary-700); }
+.page-kulisse :focus-visible {
+    outline: var(--border-thick) solid var(--primary-500);
+    outline-offset: 2px;
+}
+ 
+.page-kulisse .header { margin: 0; padding: var(--space-m) var(--page-pad) 0; }
+.page-kulisse .header:empty { display: none; }
+ 
+.page-kulisse main {
+    width: 100%;
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: var(--space-m) var(--page-pad) 0;
+}
+ 
+.page-kulisse .footer {
+    padding: var(--space-l) var(--page-pad);
+    font-size: var(--step--1);
+    color: var(--neutral-500);
+    text-align: center;
+}
+ 
+/* Navigation: schwebende Leiste unten, solange leer ausgeblendet */
+.page-kulisse .nav {
+    position: fixed;
+    inset: auto var(--space-s) var(--space-s);
+    z-index: 10;
+    display: flex;
+    justify-content: space-around;
+    padding: var(--space-xs);
+    border-radius: var(--radius-m);
+    background: var(--neutral-100);
+}
+.page-kulisse .nav:empty { display: none; }
+ 
+/* Suche */
+.kulisse-search {
+    position: relative;
+    margin: 0 0 var(--space-l);
+}
+.kulisse-search svg {
+    position: absolute;
+    left: var(--space-s);
+    top: 50%;
+    translate: 0 -50%;
+    width: 1.4em;
+    height: 1.4em;
+    color: var(--neutral-0);
+    pointer-events: none;
+}
+.page-kulisse .kulisse-search input[type="search"] {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: var(--space-s) var(--space-s) var(--space-s) calc(var(--space-s) * 2 + 1.4em);
+    font-family: var(--font-display);
+    font-size: var(--step-0);
+    color: var(--neutral-0);
+    background: color-mix(in srgb, var(--primary-700) 60%, white);
+    border: 0;
+    border-radius: var(--radius-s);
+}
+.page-kulisse .kulisse-search input::placeholder { color: var(--neutral-0); opacity: 1; }
+.page-kulisse .kulisse-search input:focus-visible {
+    outline: var(--border-thick) solid var(--primary-700);
+    outline-offset: 2px;
+}
+ 
+/* Artikelliste */
+.article-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-2xl);
+}
+.page-kulisse .article-list li { margin: 0; }
+.article-card[hidden] { display: none; }
+ 
+.media {
+    aspect-ratio: 425 / 305;
+    background: var(--primary-700);        /* Platzhalter bis echte Bilder da sind */
+    border-radius: var(--radius-s);
+    overflow: hidden;
+}
+.media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+ 
+.article-card .media { margin-bottom: var(--space-m); }
+.article-card h2 { margin-bottom: var(--space-3xs); }
+.article-card h2 a { text-decoration: none; }
+ 
+.article-meta {
+    display: block;
+    font-size: var(--step--1);
+    color: var(--neutral-500);
+    margin-bottom: var(--space-s);
+}
+.article-card p { margin-bottom: var(--space-s); }
+ 
+.more-link {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+ 
+.empty-hint { margin-top: var(--space-l); color: var(--neutral-500); }
+ 
+/* Artikelseite */
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+}
+
+.page-kulisse .back-link,
+.page-kulisse .back-link:hover { text-decoration: none; }   /* sonst doppelt mit native.css */
+.back-link span:last-child {
+    text-decoration: underline solid;
+    text-underline-offset: 0.2em;
+}
+
+.article-hero {
+    position: relative;
+    margin-bottom: var(--space-m);
+}
+/* Zurück-Leiste bleibt oben stehen, Inhalt blendet darunter ins Weiße aus */
+.page-kulisse .header--sticky {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    padding-bottom: var(--space-xs);
+    background: var(--neutral-0);
+}
+.page-kulisse .header--sticky::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: var(--space-xl);
+    background: linear-gradient(var(--neutral-0), transparent);
+    pointer-events: none;
+}
+ 
+.article-body { display: grid; gap: var(--space-m); }
+.article-body p { margin: 0; }
+.article-body .article-meta { margin-bottom: 0; }
+ 
+.article-video {
+    position: relative;
+    margin-top: var(--space-l);
+    aspect-ratio: 425 / 260;
+}
+.page-kulisse .play-button {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+    display: grid;
+    place-items: center;
+    width: 5rem;
+    height: 5rem;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: var(--radius-round);
+    background: color-mix(in srgb, var(--neutral-0) 70%, transparent);
+    color: var(--neutral-0);
+    transition: background var(--duration-fast) var(--ease-out);
+}
+.page-kulisse .play-button:hover,
+.page-kulisse .play-button:focus-visible { background: color-mix(in srgb, var(--neutral-0) 85%, transparent); }
+.play-button svg { width: 2.2rem; height: 2.2rem; fill: currentColor; color: var(--neutral-500); }
+ 
+@media (min-width: 768px) {
+    .page-kulisse main { max-width: 44rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .page-kulisse * { transition: none !important; }
+}
+ 
